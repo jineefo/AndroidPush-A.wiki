@@ -11,46 +11,75 @@ gradle集成
 **接入说明**
 
 1.在app.gradle配置
+
 android {
+
   ...
+
  defaultConfig {
+
        ...
+
  manifestPlaceholders =[
+
                 GETUI_APP_ID : "xxxxx",
+
                 GETUI_APP_KEY : "xxxx",
+
                 GETUI_APP_SECRET: "xxxxxx",
+
                 XIAOMI_APP_ID:"xxxxx",
+
                 XIAOMI_APP_KEY:"xxxxxx",
+
                 MEIZU_APP_ID:"xxxxxx",
+
                 MEIZU_APP_KEY:"xxxxxxx",
+
                 OPPO_APP_ID:"xxxxxx",
+
                 OPPO_APP_KEY:"xxxxxx",
+
                 OPPO_APP_SECRET:"xxxxxxx",
+
                 HUAWEI_APP_ID:"xxxxxxx",
+
                 PACKAGE_NAME : 'xxxxxxx'
+
                
         ]
-        //End
 
+        //End
 }
 
 2.在项目的build.gradle目录下
 
 allprojects {
+
    repositories {
+
        maven { url "http://mvn.gt.igexin.com/nexus/content/repositories/releases/" }
+
        maven { url 'http://developer.huawei.com/repo/' }
+
    }
+
 }
 
 3.在Application的oncreate方法里面初始化和设置监听
 
  private void initPush() {
+
    LPPush.pushInterface.init(context);
+
    LPPush.pushInterface.setPushListener(new IPushListener() {
+
         @Override
+
  public void onPushMessageReceive(MessageBean data, PushType type) {
+
                接收到push消息。可以根据需求来对push 消息做处理 
+
   }
 
         @Override
@@ -87,19 +116,34 @@ public void onPushRegister(String token,PlatStatus status, boolean b) {
  4.调用登方法登录push
 
 //注意各平台的appId，appKey、appSecret等要以自己业务端申请的为标准。
+
 public void loginPush() {
+
     try {
+
  //以下登录调用
+
  GetuiAppModel gtModel = new GetuiAppModel("UAEFupQwaE9Z4CX8Nc3SX8", "DIihtUA8pp7XrS6dFIFSd3", "G6GqWf7nLw9yJlX9vscQU1");
+
  HuaWeiAppModel huaWeiAppModel = new HuaWeiAppModel("1093533");
+
  MiAppModel miAppModel = new MiAppModel("2882303761517142746", "5781714226746");
+
  OppoAppModel oppoAppModel = new OppoAppModel("203685", "6nV4ny5m5ROccko4888OOgoow", "df3e4Fc65A17e8a6c3e5c174c24a57f3");
+
  MZAppModel mzAppModel = new MZAppModel("118505", "74637a80bca64166b56c4f63e1185856");
+
  VivoAppModel vivoAppModel = new VivoAppModel("12735", "2e44288b-3466-49fb-a226-46642195130d");
- LPPush.pushInterface.loginPushPlatform(mContext.getApplicationContext(), gtModel, miAppModel, huaWeiAppModel, oppoAppModel, mzAppModel, vivoAppModel);
+
+ LPPush.pushInterface.loginPushPlatform(mContext.getApplicationContext(), gtModel, miAppModel, huaWeiAppModel, oppoAppModel, 
+mzAppModel, vivoAppModel);
+
  } catch (Exception e) {
+
         LPLog.d("push", e.getMessage());
+
  }
+
 }
 
 5.平台注册
@@ -109,6 +153,7 @@ public void loginPush() {
           小米平台注册，小米平台注册严格按照如下方式注册：
 
 /**
+
  * 踩坑：1、路径必须是：包名.activity.push.MiPushActivity 类似：WXEntryActivity
  * 2、必须finish
  * 华为push类似
