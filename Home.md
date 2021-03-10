@@ -83,6 +83,7 @@ allprojects {
   }
 
         @Override
+
  public void onPushTokenReceive(String token, PlatStatus platStatus) {
        //回调token和推送渠道
         //校验token是否已经上传服务端。
@@ -91,17 +92,20 @@ allprojects {
   }
 
         @Override
+
  public void isOnline(boolean online) {
           回调push是否在线，无特殊需求可以不处理
  }
 
         @Override
+
  public void onPushToggle(boolean b) {
            回调push开关变化，在调用PushInterface.switchPush()方法后才有回调
 
  }
  
 @Override
+
 public void onPushRegister(String token,PlatStatus status, boolean b) {
         //true表示注册到push平台成功，false表示注册到push平台失败
         //注册失败可以考虑在特定条件下重新注册平台，比如无网变有网
@@ -161,6 +165,7 @@ mzAppModel, vivoAppModel);
 public class MiPushActivity extends BaseMiPushActivity {
 
 @Override
+
  protected void onCreate(Bundle savedInstanceState) {
 super.onCreate(savedInstanceState);
  finish();
@@ -225,7 +230,9 @@ super.onCreate(savedInstanceState);
                  
 
 public class HuaWeiPushActivity extends BaseHuaweiPushActivity {
+
 @Override
+
  protected void onCreate(Bundle savedInstanceState){
 super.onCreate(savedInstanceState);
  finish();
@@ -258,7 +265,9 @@ super.onCreate(savedInstanceState);
  * 2、必须finish
  */
 public class MzPushActivity extends BaseMZPushActivity {
+
     @Override
+
  protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
  finish();
