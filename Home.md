@@ -9,6 +9,7 @@ gradle集成
  implementation(name:'AndroidPush-A', ext:'aar')
 
 **接入说明**
+
 1.在app.gradle配置
 android {
   ...
@@ -32,7 +33,9 @@ android {
         //End
 
 }
+
 2.在项目的build.gradle目录下
+
 allprojects {
    repositories {
        maven { url "http://mvn.gt.igexin.com/nexus/content/repositories/releases/" }
@@ -98,6 +101,7 @@ public void loginPush() {
         LPLog.d("push", e.getMessage());
  }
 }
+
 5.平台注册
 
        注意：凡是包含：packageName的地方都需要修改为自己应用的包名
@@ -266,15 +270,12 @@ LPPush.pushInterface.logoutPushPlatform(context,true);
 -ignorewarning -keepattributes *Annotation*
 -keepattributes Exceptions -keepattributes InnerClasses
 -keepattributes Signature
-# hmscore-support: remote transport
 -keep class * extends com.huawei.hms.core.aidl.IMessageEntity
 
 { \*; }
-# hmscore-support: remote transport
 -keepclasseswithmembers class * implements com.huawei.hms.support.api.transport.DatagramTransport
 
 {<init>(...); }
-# manifest: provider for updates
 -keep public class com.huawei.hms.update.provider.UpdateProvider
 
 { public \*; protected \*; }
@@ -282,7 +283,7 @@ LPPush.pushInterface.logoutPushPlatform(context,true);
 小米：
 
 -keep class com.jf.swift.push.inter.impl.MiMessageReceiver {*;}
-#MiMessageReceiver继承了PushMessageReceiver
+
 push框架
 -keep class com.jf.swift.push.** {
 *;
@@ -298,7 +299,9 @@ opp
 -keep class com.heytap.msp.** { *;}
 
 API详细说明
-1.PushInterface
+
+**1.PushInterface**
+
  /**
  * @param context 初始化context，使用Application上下文，在Application onCreate初始化
  */
@@ -330,7 +333,8 @@ public void setPushListener(IPushListener iPushListener);
  */
 public String getPushToken();
 
-2.IPushListener
+**2.IPushListener**
+
 /**
  * 获取push返回的数据
  * @param data
@@ -373,7 +377,8 @@ public void onPushRegister(String token,PlatStatus status,boolean success);
  */
 public void onPushTokenReceive(String token,PlatStatus status);
 
-3.推送平台model
+**3.推送平台model**
+
 1）GetuiAppModel
 2）HuaWeiAppModel
 3）MiAppModel
@@ -382,19 +387,19 @@ public void onPushTokenReceive(String token,PlatStatus status);
 6）VivoAppModel
 初始化modle所需的appid、appkey、appSecret等需要去各自对应的平台申请，比如小米、华为魅族。
 
-4.推送消息MessageBean
+**4.推送消息MessageBean**
 
 public String getTaskId() 任务id
 public String getMessageId() 消息Id
 public String getPayload()消息体
  
-影响点说明
+**影响点说明**
 无
 
-版本记录
+**版本记录**
 版本号：1.0
 
-常见问题
+**常见问题**
 1.华为平台推送必须满足一下两个条件：
 
 1）EMUI版本>=4.1即emuiApiLevel>=9。
